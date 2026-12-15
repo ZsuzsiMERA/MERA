@@ -7,7 +7,7 @@ body{position:relative;isolation:isolate;background:#f5e4d1}
 body .home-header,body .mera-footer{background:transparent}
 body .hero-scroll .hero{mask-image:linear-gradient(transparent,black 7%,black 84%,transparent),linear-gradient(to right,transparent,black 6%,black 94%,transparent);mask-composite:intersect}
 @media(max-width:700px){body .hero-scroll .hero{mask-image:linear-gradient(transparent,black 7%,black 84%,transparent)}}
-#fullWall{position:absolute;inset:0 0 auto;overflow:hidden;pointer-events:none;z-index:-2;background:#f5e4d1;--surface:url(mera-rose.png)}
+#fullWall{position:absolute;inset:0 0 auto;overflow:hidden;pointer-events:none;z-index:-2;background:#f5e4d1;--surface:url(mera-canopy.png)}
 #fullWall i{position:absolute;left:0;width:100%;height:68vw;background:var(--surface) center top / 115% auto no-repeat;filter:saturate(.7);mask-image:linear-gradient(transparent,black 18%,black 82%,transparent)}
 #fullWall i:nth-child(even){transform:scaleX(-1)}
 #fullWall:before,#fullWall:after{content:"";position:absolute;inset:0;z-index:1;filter:saturate(.77) brightness(1.035)}
@@ -42,3 +42,11 @@ html{overflow-x:clip}#bizalom .trust-card::before{content:none}
 #capMera::after{content:"";position:absolute;inset:auto 0 0;height:24vw;background:linear-gradient(to top,transparent,rgba(223,233,251,.14) 40%,transparent)}
 #bizalom .trust-card{min-width:0}
 #bizalom .trust-card p{color:#655747}
+
+#fullWall i{filter:saturate(.88)}
+#fullWall::after{background:linear-gradient(to top,transparent,rgba(218,231,255,.085) 17vw)}
+#fullWall:before{opacity:1}#fullWall i:last-child{top:0;bottom:auto!important;transform:scaleX(-1);mask-image:linear-gradient(black,transparent 58%);background-size:110% auto;opacity:.92;z-index:2}
+body .hero-scroll .hero-video{filter:saturate(.81) hue-rotate(-3deg)}
+body .hero-scroll .hero::before{background:linear-gradient(90deg,rgba(244,232,218,.93),rgba(244,232,218,.73) 40%,rgba(244,232,218,.14) 78%)}
+@media(max-width:700px){body .hero-scroll .hero::before{background:linear-gradient(0deg,rgba(244,232,218,.96),rgba(244,232,218,.82) 40%,rgba(244,232,218,.12) 82%)}}
+#fullWall i,#fullWall i:last-child{background-size:74% auto;background-position:122% top;mask-image:radial-gradient(ellipse 29% 35% at 100% 0%,black 7%,transparent 96%);opacity:.69}#fullWall i:not(:last-child){opacity:.42;mask-image:radial-gradient(ellipse 28% 30% at 100% 0%,black,transparent 95%),linear-gradient(transparent,black 8%);mask-composite:intersect}
