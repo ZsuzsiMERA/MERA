@@ -1,0 +1,44 @@
+:root{--mera-alap:#faf3e7}
+html,body,body .home-header,body .mera-footer{background-color:var(--mera-alap)}
+body .home-header,body .mera-footer{border-color:transparent}
+body main .intro,body .folklore,body .shop-section,html:lang(hu) body #rolunk,body #rolunk,body .trust-section,body .shop-product{background-color:transparent}
+
+body{position:relative;isolation:isolate;background:#f5e4d1}
+body .home-header,body .mera-footer{background:transparent}
+body .hero-scroll .hero{mask-image:linear-gradient(transparent,black 7%,black 84%,transparent),linear-gradient(to right,transparent,black 6%,black 94%,transparent);mask-composite:intersect}
+@media(max-width:700px){body .hero-scroll .hero{mask-image:linear-gradient(transparent,black 7%,black 84%,transparent)}}
+#fullWall{position:absolute;inset:0 0 auto;overflow:hidden;pointer-events:none;z-index:-2;background:#f5e4d1;--surface:url(mera-rose.png)}
+#fullWall i{position:absolute;left:0;width:100%;height:68vw;background:var(--surface) center top / 115% auto no-repeat;filter:saturate(.7);mask-image:linear-gradient(transparent,black 18%,black 82%,transparent)}
+#fullWall i:nth-child(even){transform:scaleX(-1)}
+#fullWall:before,#fullWall:after{content:"";position:absolute;inset:0;z-index:1;filter:saturate(.77) brightness(1.035)}
+#fullWall:before{background:linear-gradient(90deg,#bd8659 0.0326%,#ab7b50 1.9206%,#a7774b 1.9857%,#97633a 2.0508%,#9c673c 2.1159%,#ae784a 2.1810%,#b27b4d 2.2461%,#b37c4e 2.3112%,#d5a06f 2.3763%,#ca9261 2.4414%,#af7341 2.5065%,#b17444 2.5716%,#ae7444 2.6367%,#c58d5f 2.7018%,#d19a6b 2.7669%,#ca9364 2.8320%,#cd9667 2.8971%,#c48d5e 2.9622%,#bc8657 3.0273%,#bc8a5e 4.1992%,#bb895c 4.5898%,#b88659 4.6549%,#b58356 4.7201%,#b17f52 4.7852%,#a57346 4.8503%,#986436 4.9154%,#a87446 4.9805%,#b88557 5.0456%,#b9865a 5.1107%,#a36f45 5.1758%,#a26d41 5.2409%,#bb875a 5.3060%,#bf8b5e 5.3711%,#bd8a5c 5.4362%,#be8a5d 5.5013%,#b68356 5.5664%,#a16e41 5.6315%,#a16c41 5.6966%,#ac784c 5.7617%,#b48055 5.8268%,#cd9b6e 5.8919%,#d1a074 5.9570%,#cf9e72 6.0221%,#c89669 6.0872%,#c59365 6.1523%,#c79467 6.2174%,#c79567 6.2826%,#bb8353 8.3659%,#c59367 12.5326%,#cd9c6f 16.6992%,#c7956a 20.8659%,#bb8a5d 23.2096%,#b7875a 23.2747%,#b68558 23.3398%,#b17f54 23.4049%,#a8774a 23.4701%,#9a673b 23.5352%,#9b663c 23.6003%,#aa7648 23.6654%,#ac7748 23.7305%,#b88659 23.7956%,#cc9c6f 23.8607%,#ad784a 23.9258%,#a87040 23.9909%,#b7804e 24.0560%,#c08b5b 24.1211%,#d6a87a 24.1862%,#e6bb90 24.2513%,#ddb086 24.3164%,#cb9a6d 24.3815%,#ca9669 24.4466%,#ca9669 24.5117%,#c99669 24.5768%,#c99669 24.6419%,#c9966a 24.7070%,#ca966a 24.7721%,#ca966a 24.8372%,#cb976a 24.9023%,#ca9769 24.9674%,#ca9769 25.0326%,#c89568 25.0977%,#c79568 25.1628%,#c59467 25.2279%,#c08f63 25.2930%,#bc8a5e 25.3581%,#b17d4f 25.4232%,#aa7345 25.4883%,#bc8556 25.5534%,#bd8457 25.6185%,#bd875b 25.6836%,#d4a074 25.7487%,#c39064 25.8138%,#d3a277 25.8789%,#d1a074 25.9440%,#c8956a 26.0091%,#c49164 26.0742%,#bd895c 26.1393%,#b88456 26.2044%,#ac7747 26.2695%,#b58050 26.3346%,#d29f70 26.3997%,#d4a476 26.4648%,#daab7f 26.5299%,#dbac81 26.5951%,#cf9f74 26.6602%,#cf9e73 26.7253%,#d0a57d 29.1992%,#d4aa83 33.3659%,#d8b28d 37.5326%,#e0bf9e 41.6992%,#e4c3a2 45.8659%,#e3c5a5 50.0326%,#e3c4a5 54.1992%,#e4c3a2 58.3659%,#e0bc98 62.5326%,#dfb891 66.6992%,#deb68d 70.8659%,#dcb389 72.8190%,#d7ad82 72.8841%,#d3a77a 72.9492%,#c99869 73.0143%,#c18c5c 73.0794%,#b88152 73.1445%,#d19d6c 73.2096%,#bc8554 73.2747%,#c08d5e 73.3398%,#e4b78d 73.4049%,#deb58c 73.4701%,#d7ac83 73.5352%,#d9ac80 73.6003%,#d9a678 73.6654%,#cf9664 73.7305%,#cd9460 73.7956%,#e0b080 73.8607%,#e8be94 73.9258%,#e4bc91 73.9909%,#e1b88d 74.0560%,#e0b78b 74.1211%,#e1b78a 75.0326%,#e1b689 75.2930%,#deb285 75.3581%,#dbad7f 75.4232%,#d4a272 75.4883%,#c58e5b 75.5534%,#c48a56 75.6185%,#cf9864 75.6836%,#cc9967 75.7487%,#daad7e 75.8138%,#f3c799 75.8789%,#dcaf80 75.9440%,#c69464 76.0091%,#d2a070 76.0742%,#ebbc8e 76.1393%,#e7ba8d 76.2044%,#e3b688 76.2695%,#e4b889 76.3346%,#e2b586 76.3997%,#dbaa7c 79.1992%,#ddad80 83.3659%,#e2a56b 87.5326%,#ca8a51 91.6992%,#c8874d 91.9596%,#c6844b 92.0247%,#c58249 92.0898%,#c28046 92.1549%,#c48349 92.2201%,#bc7a43 92.2852%,#a6642f 92.3503%,#b0723e 92.4154%,#ba7e4d 92.4805%,#bb8051 92.5456%,#bc8052 92.6107%,#b07346 92.6758%,#ac7042 92.7409%,#b77d4f 92.8060%,#ba8052 92.8711%,#bc8355 92.9362%,#ae7347 93.9128%,#a56a3f 93.9779%,#b07549 94.0430%,#9b6134 94.1081%,#a2683b 94.1732%,#ac7346 94.2383%,#b0784a 94.3034%,#b17a4c 94.3685%,#b37b4e 94.4336%,#b1794c 94.4987%,#af774a 94.5638%,#ab7346 94.6289%,#a86f42 94.6940%,#a46c3f 94.7591%,#a26a3d 94.8242%,#a16a3d 94.8893%,#d39562 95.8659%);mask-image:linear-gradient(to top,black,rgba(0,0,0,.62) 9vw,rgba(0,0,0,.26) 36vw,rgba(0,0,0,.26))}
+#fullWall:after{display:none}
+#fullWall:before{mask-image:linear-gradient(to top,black 2.5vw,rgba(0,0,0,.65) 7.5vw,rgba(0,0,0,.12) 17vw)}
+#capMera{position:relative;pointer-events:none;height:0;z-index:-1}
+#capMera:before{content:"";position:absolute;left:0;bottom:0;width:100%;aspect-ratio:1;transform:translateY(68.45%);background:url(mera-extend.png) center/100% auto no-repeat;filter:saturate(.77) brightness(1.035);mask-image:linear-gradient(transparent,black 23%,black 34%,transparent 35%),linear-gradient(90deg,black 1%,transparent 2.6%,transparent 5.9%,black 7%,black 22.4%,transparent 23.5%,transparent 26.4%,rgba(0,0,0,.4) 36%,rgba(0,0,0,.4) 60%,transparent 73%,transparent 76%,black 77%,black 91.8%,transparent 93%,transparent 94%,black 96%);mask-composite:intersect}
+body .community-gates{position:relative;mask-image:linear-gradient(transparent,black 2.9%,black 91%,transparent)}
+:is(.hero-copy,.intro,.folklore>div,.shop-heading,.shop-products,#rolunk,.trust-card,.footer-grid){position:relative;isolation:isolate}
+:is(.hero-copy,.intro,.folklore>div,.shop-heading,.shop-products,#rolunk,.trust-card,.footer-grid)::before{
+content:"";position:absolute;inset:-22px -2%;pointer-events:none;z-index:-1;
+-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+background:rgba(255,249,241,.085);
+mask-image:linear-gradient(to bottom,transparent,#000 38px,#000 calc(100% - 38px),transparent),linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+#rolunk::before{left:0;right:0}.intro::before{inset:30px 1% 0}
+.trust-card::before{inset:36% -5% -20px;mask-image:radial-gradient(ellipse closest-side,#000 58%,transparent 100%);mask-composite:add}
+.hero-copy::before{inset:-30px -6%;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.shop-products::before{inset:-25px -3%;background:rgba(255,249,241,.12)}
+@media(max-width:700px){.hero-copy::before,.shop-products::before,#rolunk::before,.shop-heading::before{left:0;right:0}}
+
+body{background-color:#f1e7df}
+#fullWall{background-color:#f1e7df}
+#fullWall::after{content:"";display:block;position:absolute;inset:0;pointer-events:none;z-index:3;filter:none;background:linear-gradient(to top,transparent,rgba(218,231,255,.17) 17vw,rgba(218,231,255,.17));mask-image:none}
+#fullWall i{filter:saturate(.64)}
+
+html{overflow-x:clip}#bizalom .trust-card::before{content:none}
+#bizalom{position:relative;isolation:isolate}
+#bizalom::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);mask-image:linear-gradient(transparent,black 16%,black 78%,transparent),linear-gradient(90deg,transparent,black 12%,black 88%,transparent);mask-composite:intersect}
+#capMera::before{mask-image:linear-gradient(transparent 8%,rgba(0,0,0,.03) 14%,rgba(0,0,0,.12) 19%,rgba(0,0,0,.34) 24%,rgba(0,0,0,.78) 28%,black 30%,black 34%,transparent 35%),linear-gradient(black 24%,transparent 30%),linear-gradient(90deg,black 1%,transparent 2.6%,transparent 5.9%,black 7%,black 22.4%,transparent 23.5%,transparent 26.4%,rgba(0,0,0,.4) 36%,rgba(0,0,0,.4) 60%,transparent 73%,transparent 76%,black 77%,black 91.8%,transparent 93%,transparent 94%,black 96%);mask-composite:intersect,add}
+#fullWall::before{mask-image:linear-gradient(to top,black 2.5vw,rgba(0,0,0,.78) 5vw,rgba(0,0,0,.35) 11vw,rgba(0,0,0,.15) 20vw,rgba(0,0,0,.12) 28vw)}
+#capMera::after{content:"";position:absolute;inset:auto 0 0;height:24vw;background:linear-gradient(to top,transparent,rgba(223,233,251,.14) 40%,transparent)}
+#bizalom .trust-card{min-width:0}
+#bizalom .trust-card p{color:#655747}
