@@ -100,7 +100,7 @@ const translations = {
     category4Title: 'Harmonikus közeg',
     category4Copy: 'Egyedi babaholmik neked',
     collectionLabel: 'MERA kollekció',
-    collectionTitle: 'Folklór világ',
+    collectionTitle: 'Népmese kollekció',
     collectionCopy: 'Magyar népi motívumok modern formában. Ez a sorozatunk a hagyományt és a békés otthon melegét hozza el. A letisztult fa és a klasszikus minták találkozása a mai, stílusos gyerekszobákban.',
     productsTitle: 'MERA signature',
     catalogueNotice: "Ezek bemutató termékek és árak; a valódi kínálatot még egyeztetni kell. A rendelést e-mailben véglegesítjük.",
