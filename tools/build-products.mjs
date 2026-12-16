@@ -205,7 +205,7 @@ function page(p) {
 <html lang="hu">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(metaDescription)}"><title data-i18n="productPageTitle">${esc(title)}</title>
 <link rel="canonical" href="${pageUrl(p)}">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.svg?v=liliom1" type="image/svg+xml">
 <meta name="theme-color" content="#f3e9db">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="MERA">
