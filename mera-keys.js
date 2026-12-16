@@ -3,7 +3,7 @@
   const storageKey = 'mera-secret-keys-v1';
   const solvedKey = 'mera-secret-word-v1';
   // This puzzle reveals an order gift code; redemption belongs to the shop/order workflow.
-  const locations = ['.intro', '.folklore', '.shop-section', '.about', 'footer'];
+  const locations = ['.intro', '.folklore', '.shop-section', '.trust-section', 'footer'];
   const ids = ['beginnings', 'tradition', 'details', 'story', 'home'];
   const copy = {
     hu: {

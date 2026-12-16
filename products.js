@@ -14,6 +14,7 @@
   // pages (product-format.js).
   const { CATEGORY_LABELS, pagePath } = window.MeraProducts;
   const UI = {
+    unavailable:{hu:'A termékek jelenleg nem elérhetők.',en:'Products are currently unavailable.',de:'Die Produkte sind derzeit nicht verfügbar.'},
     all:    { hu: 'Mind', en: 'All', de: 'Alle' },
     search: { hu: 'Keresés a termékek között…', en: 'Search products…', de: 'Produkte suchen…' },
     none:   { hu: 'Nincs a keresésnek megfelelő termék.', en: 'No matching products.', de: 'Keine passenden Produkte.' },
@@ -233,7 +234,12 @@
     })
     .catch((error) => {
       console.error('Could not load the products.', error);
-      container.innerHTML = '<p class="shop-empty">A termékek jelenleg nem elérhetők.</p>';
+      const message = document.createElement('p');
+      message.className = 'shop-empty';
+      const update = () => { message.textContent = t(UI.unavailable); };
+      update();
+      container.replaceChildren(message);
+      document.addEventListener('mera:languagechange', update);
     });
 
   document.addEventListener('mera:languagechange', () => {
