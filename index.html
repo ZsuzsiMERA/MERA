@@ -107,12 +107,16 @@ html:lang(hu) #rolunk {
 .home-header .inner-circle-link::before {
   content:""; position:absolute; inset:0; pointer-events:none;
   background:
-    radial-gradient(ellipse 4px 2.4px at 14.2% 80%, #fff 8%, #fff9db99 42%, transparent),
     radial-gradient(ellipse 6px 1.8px at 36% 98.6%, #fff 12%, #fff8cc91 48%, transparent),
-    radial-gradient(ellipse 3px 2px at 28% 22%, #fff 5%, #fff6cf88 43%, transparent),
     radial-gradient(ellipse 4px 2px at 95% 16%, #fff 5%, transparent),
     url("assets/inner-circle.webp") center/100% 100% no-repeat;
   filter:saturate(.81) contrast(1.055) brightness(.985);
+}
+/* Soften the baked-in glints on the wire, leaving the rim lit. */
+.home-header .inner-circle-link::after {
+  content:""; position:absolute; pointer-events:none; inset:0;
+  background:radial-gradient(circle at 38.8px 29.5px, transparent 17px,#f6dfc4 20px,#efc282 20.55px,#93501c 21.3px,#edcfaa 22px,transparent 25px);
+  mask-image:radial-gradient(ellipse 10px 8px at 26.5px 46.5px,black 30%,transparent 100%),radial-gradient(ellipse 7px 6px at 53px 14px,black 30%,transparent);
 }
 .inner-circle-link span {
   position:absolute; left:37.5%; top:26%; width:49%; height:47%;
@@ -179,7 +183,60 @@ document.addEventListener('click',e=>{if(!n.contains(e.target))hide()});n.addEve
 <script>
 {
  const menu = document.getElementById('circle-menu');
- document.querySelector('.inner-circle-link').addEventListener('click', () => menu.showModal());
+ const trigger = document.querySelector('.inner-circle-link');
+ let audio;
+ function chime() {
+   const Context = window.AudioContext || window.webkitAudioContext;
+   if (!Context || document.hidden) return;
+   audio ||= new Context();
+   if (audio.state === 'suspended') audio.resume().catch(() => {});
+   const start = audio.currentTime;
+   [784,1174.66,1568,1975.53,2349.32].forEach((hz,i) => {
+     const t = start + [0,.072,.15,.25,.38][i];
+     for (const ratio of [1,2.01]) {
+       const tone = audio.createOscillator(), gain = audio.createGain();
+       tone.frequency.value = hz * ratio;
+       const peak = (ratio === 1 ? .052 : .009) * Math.pow(.84,i);
+       gain.gain.setValueAtTime(0,t);
+       gain.gain.linearRampToValueAtTime(peak,t+.008);
+       gain.gain.exponentialRampToValueAtTime(.00001,t+(ratio===1?1.12:.45));
+       tone.connect(gain).connect(audio.destination);
+       tone.start(t); tone.stop(t+1.15);
+     }
+   });
+ }
+ trigger.addEventListener('click', () => {
+   const from = trigger.getBoundingClientRect();
+   menu.showModal();
+   try { chime(); } catch { /* The menu also works without audio. */ }
+   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !menu.animate) return;
+   const box = menu.getBoundingClientRect();
+   const x = from.left + from.width/2 - box.left - box.width/2;
+   const y = from.top + from.height/2 - box.top - box.height/2;
+   menu.animate([
+     {opacity:0,transform:'translate('+x+'px,'+y+'px) scale(.24)',borderRadius:'80px'},
+     {opacity:1,offset:.55},
+     {opacity:1,transform:'none',borderRadius:'24px'}
+   ],{duration:540,easing:'cubic-bezier(.18,.8,.25,1)'});
+   const veil = document.createElement('div');
+   veil.setAttribute('aria-hidden','true');
+   veil.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:2;background:linear-gradient(112deg,transparent 38%,#ffda8540 47%,#fffdf5aa 50%,transparent 60%) 100% 0 / 350% 100% no-repeat';
+   menu.append(veil);
+   veil.animate([{backgroundPosition:'100% 0'},{backgroundPosition:'0% 0'}],{duration:900,easing:'ease-out',fill:'forwards'});
+   for(let i=0;i<22;i++){
+     const star = document.createElement('i');
+     const size = [7,12,5,16,8][i%5];
+     star.style.cssText='position:absolute;color:#d29b42;text-shadow:0 0 5px #ffcf69,0 0 10px #fff3bf;font:normal '+size+'px Georgia;left:'+(3+i*37%93)+'%;top:'+(4+i*23%89)+'%;opacity:0';
+     star.textContent='✦';
+     veil.append(star);
+     star.animate([{opacity:0,transform:'translateY(12px) scale(.15)'},{opacity:1,transform:'scale(1.15)',offset:.38},{opacity:0,transform:'translateY(-16px) scale(.2)'}],{delay:140+i*29,duration:540});
+   }
+   setTimeout(()=>veil.remove(),1400);
+ });
+ menu.addEventListener('close',()=>{
+   menu.querySelectorAll('div[aria-hidden="true"]').forEach(el=>el.remove());
+   menu.getAnimations().forEach(anim=>anim.cancel());
+ });
  menu.addEventListener('click', event => {
    if (event.target !== menu) return;
    const box = menu.getBoundingClientRect();
