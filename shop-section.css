@@ -95,3 +95,6 @@ main.checkout{padding-top:30px}
 .shop-product h3 a{color:inherit;text-decoration:none}
 .shop-product h3 a:hover{text-decoration:underline}
 .shop-product h3 a:focus-visible{outline:3px solid #805b35;outline-offset:3px}
+
+.shop-product-media img[src$="mera-monogram.png"],.product-related-card img[src$="mera-monogram.png"],.product-stage img[src$="mera-monogram.png"]{height:auto;aspect-ratio:1;object-fit:contain}
+@media(max-width:420px){.shop-product-media:has(img[src$="mera-monogram.png"]){display:grid;align-items:center;background:#faf2e6}}

@@ -221,7 +221,7 @@
     if (mode === 'all') buildToolbar();
   }
 
-  fetch('products.json')
+  fetch('products.json?v=gold-m')
     .then((response) => {
       if (!response.ok) throw new Error(`products.json request failed: ${response.status}`);
       return response.json();

@@ -10,25 +10,8 @@
       "en": "Ready in 5–7 working days",
       "de": "Fertig in 5–7 Werktagen"
     },
-    "image": "assets/shop/nameplate.svg",
-    "gallery": [
-      {
-        "src": "assets/shop/nameplate-detail.svg",
-        "alt": {
-          "hu": "Névtábla – közelről",
-          "en": "Name plaque – close-up",
-          "de": "Namensschild – Nahaufnahme"
-        }
-      },
-      {
-        "src": "assets/shop/nameplate-room.svg",
-        "alt": {
-          "hu": "Névtábla – a babaszobában",
-          "en": "Name plaque – in the nursery",
-          "de": "Namensschild – im Kinderzimmer"
-        }
-      }
-    ],
+    "image": "assets/shop/mera-monogram.png",
+    "gallery": [],
     "price": {
       "huf": 6900,
       "eur": 17
@@ -92,25 +75,8 @@
     "category": "textile",
     "featured": false,
     "availability": "in_stock",
-    "image": "assets/shop/cushion.svg",
-    "gallery": [
-      {
-        "src": "assets/shop/cushion-detail.svg",
-        "alt": {
-          "hu": "Lenpárna – közelről",
-          "en": "Linen cushion – close-up",
-          "de": "Leinenkissen – Nahaufnahme"
-        }
-      },
-      {
-        "src": "assets/shop/cushion-room.svg",
-        "alt": {
-          "hu": "Lenpárna – a babaszobában",
-          "en": "Linen cushion – in the nursery",
-          "de": "Leinenkissen – im Kinderzimmer"
-        }
-      }
-    ],
+    "image": "assets/shop/mera-monogram.png",
+    "gallery": [],
     "price": {
       "huf": 12500,
       "eur": 31
@@ -173,25 +139,8 @@
     "category": "decor",
     "featured": false,
     "availability": "in_stock",
-    "image": "assets/shop/vase.svg",
-    "gallery": [
-      {
-        "src": "assets/shop/vase-detail.svg",
-        "alt": {
-          "hu": "Kerámiaváza – közelről",
-          "en": "Ceramic vase – close-up",
-          "de": "Keramikvase – Nahaufnahme"
-        }
-      },
-      {
-        "src": "assets/shop/vase-room.svg",
-        "alt": {
-          "hu": "Kerámiaváza – a babaszobában",
-          "en": "Ceramic vase – in the nursery",
-          "de": "Keramikvase – im Kinderzimmer"
-        }
-      }
-    ],
+    "image": "assets/shop/mera-monogram.png",
+    "gallery": [],
     "price": {
       "huf": 18900,
       "eur": 47
@@ -259,25 +208,8 @@
       "en": "Ready in 7–10 working days",
       "de": "Fertig in 7–10 Werktagen"
     },
-    "image": "assets/shop/mobile.svg",
-    "gallery": [
-      {
-        "src": "assets/shop/mobile-detail.svg",
-        "alt": {
-          "hu": "Fa forgó – közelről",
-          "en": "Wooden mobile – close-up",
-          "de": "Holzmobile – Nahaufnahme"
-        }
-      },
-      {
-        "src": "assets/shop/mobile-room.svg",
-        "alt": {
-          "hu": "Fa forgó – a babaszobában",
-          "en": "Wooden mobile – in the nursery",
-          "de": "Holzmobile – im Kinderzimmer"
-        }
-      }
-    ],
+    "image": "assets/shop/mera-monogram.png",
+    "gallery": [],
     "price": {
       "huf": 9900,
       "eur": 25
@@ -340,25 +272,8 @@
     "category": "decor",
     "featured": true,
     "availability": "in_stock",
-    "image": "assets/shop/wall-moon.svg",
-    "gallery": [
-      {
-        "src": "assets/shop/wall-moon-detail.svg",
-        "alt": {
-          "hu": "Falikép – Hold és csillagok – közelről",
-          "en": "Wall art – Moon and stars – close-up",
-          "de": "Wandbild – Mond und Sterne – Nahaufnahme"
-        }
-      },
-      {
-        "src": "assets/shop/wall-moon-room.svg",
-        "alt": {
-          "hu": "Falikép – Hold és csillagok – a babaszobában",
-          "en": "Wall art – Moon and stars – in the nursery",
-          "de": "Wandbild – Mond und Sterne – im Kinderzimmer"
-        }
-      }
-    ],
+    "image": "assets/shop/mera-monogram.png",
+    "gallery": [],
     "price": {
       "huf": 8500,
       "eur": 21
@@ -427,25 +342,8 @@
       "en": "Ready in 7–10 working days",
       "de": "Fertig in 7–10 Werktagen"
     },
-    "image": "assets/shop/growth-ruler.svg",
-    "gallery": [
-      {
-        "src": "assets/shop/growth-ruler-detail.svg",
-        "alt": {
-          "hu": "Növekedésmérő léc – közelről",
-          "en": "Growth ruler – close-up",
-          "de": "Messlatte – Nahaufnahme"
-        }
-      },
-      {
-        "src": "assets/shop/growth-ruler-room.svg",
-        "alt": {
-          "hu": "Növekedésmérő léc – a babaszobában",
-          "en": "Growth ruler – in the nursery",
-          "de": "Messlatte – im Kinderzimmer"
-        }
-      }
-    ],
+    "image": "assets/shop/mera-monogram.png",
+    "gallery": [],
     "price": {
       "huf": 11900,
       "eur": 30
@@ -514,25 +412,8 @@
       "en": "Ready in 5–7 working days",
       "de": "Fertig in 5–7 Werktagen"
     },
-    "image": "assets/shop/name-letters.svg",
-    "gallery": [
-      {
-        "src": "assets/shop/name-letters-detail.svg",
-        "alt": {
-          "hu": "Fa betűk névre – közelről",
-          "en": "Wooden name letters – close-up",
-          "de": "Holzbuchstaben mit Namen – Nahaufnahme"
-        }
-      },
-      {
-        "src": "assets/shop/name-letters-room.svg",
-        "alt": {
-          "hu": "Fa betűk névre – a babaszobában",
-          "en": "Wooden name letters – in the nursery",
-          "de": "Holzbuchstaben mit Namen – im Kinderzimmer"
-        }
-      }
-    ],
+    "image": "assets/shop/mera-monogram.png",
+    "gallery": [],
     "price": {
       "huf": 7500,
       "eur": 19
@@ -595,25 +476,8 @@
     "category": "lighting",
     "featured": true,
     "availability": "in_stock",
-    "image": "assets/shop/night-light.svg",
-    "gallery": [
-      {
-        "src": "assets/shop/night-light-detail.svg",
-        "alt": {
-          "hu": "Fa éjjeli lámpa – közelről",
-          "en": "Wooden night light – close-up",
-          "de": "Nachtlicht aus Holz – Nahaufnahme"
-        }
-      },
-      {
-        "src": "assets/shop/night-light-room.svg",
-        "alt": {
-          "hu": "Fa éjjeli lámpa – a babaszobában",
-          "en": "Wooden night light – in the nursery",
-          "de": "Nachtlicht aus Holz – im Kinderzimmer"
-        }
-      }
-    ],
+    "image": "assets/shop/mera-monogram.png",
+    "gallery": [],
     "price": {
       "huf": 15900,
       "eur": 40
@@ -682,25 +546,8 @@
       "en": "Ready in 5–7 working days",
       "de": "Fertig in 5–7 Werktagen"
     },
-    "image": "assets/shop/keepsake-box.svg",
-    "gallery": [
-      {
-        "src": "assets/shop/keepsake-box-detail.svg",
-        "alt": {
-          "hu": "Emlékdoboz – közelről",
-          "en": "Keepsake box – close-up",
-          "de": "Erinnerungsbox – Nahaufnahme"
-        }
-      },
-      {
-        "src": "assets/shop/keepsake-box-room.svg",
-        "alt": {
-          "hu": "Emlékdoboz – a babaszobában",
-          "en": "Keepsake box – in the nursery",
-          "de": "Erinnerungsbox – im Kinderzimmer"
-        }
-      }
-    ],
+    "image": "assets/shop/mera-monogram.png",
+    "gallery": [],
     "price": {
       "huf": 13500,
       "eur": 34
@@ -764,25 +611,8 @@
     "category": "storage",
     "featured": false,
     "availability": "in_stock",
-    "image": "assets/shop/toy-basket.svg",
-    "gallery": [
-      {
-        "src": "assets/shop/toy-basket-detail.svg",
-        "alt": {
-          "hu": "Fonott játékkosár – közelről",
-          "en": "Woven toy basket – close-up",
-          "de": "Geflochtener Spielzeugkorb – Nahaufnahme"
-        }
-      },
-      {
-        "src": "assets/shop/toy-basket-room.svg",
-        "alt": {
-          "hu": "Fonott játékkosár – a babaszobában",
-          "en": "Woven toy basket – in the nursery",
-          "de": "Geflochtener Spielzeugkorb – im Kinderzimmer"
-        }
-      }
-    ],
+    "image": "assets/shop/mera-monogram.png",
+    "gallery": [],
     "price": {
       "huf": 14900,
       "eur": 37
