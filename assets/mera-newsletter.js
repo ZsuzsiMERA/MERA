@@ -1,8 +1,6 @@
 (() => {
-  const preview = location.hash === '#feliratkozas';
-  // Enable automatic prompts only after the subscription service is configured.
-  const endpoint = null;
-  if (!preview && (!endpoint || document.documentElement.lang !== 'hu')) return;
+  const thanks=location.hash==='#hirlevel-koszonjuk';
+  if(!thanks && location.hash!=='#feliratkozas')return;
   const host = document.createElement('div');
   const root = host.attachShadow({mode:'open'});
   root.innerHTML = `
@@ -48,6 +46,11 @@ svg{left:1.2em;width:1.35em}
 .skip{font-size:18px}
 }
 @media(max-height:550px){.close{top:5px;right:6px}article{padding:16px}h2{font-size:30px}.gold{margin:4px auto}p{margin:8px auto;font-size:17px}.skip{margin:0}.send{margin-top:8px;font-size:13px}input,.send{height:44px}}
+.consent{display:flex;align-items:flex-start;text-align:left;gap:9px;font:clamp(14px,1.08vw,17px)/1.35 Georgia;margin:15px 6px 0}
+.consent input{width:17px;height:17px;flex:none;margin:1px 0;accent-color:#674a34;padding:0}
+.consent a{color:inherit}
+article{padding-block:20px}
+p{margin-bottom:1em}
 </style>
 <dialog aria-labelledby="heading" aria-describedby="intro">
 <article tabindex="-1" autofocus>
@@ -57,10 +60,23 @@ svg{left:1.2em;width:1.35em}
 <div class="gold" aria-hidden="true">✦</div>
 <h2 id="heading">NE MENJ MÉG!</h2>
 <p id="intro">Annyi szép dologgal készülünk még<br>neked és a kisbabádnak.<span>Szeretnénk, ha ezekről elsőként értesülnél.</span></p>
-<form>
+<form action="https://zcv2-zcmp.maillist-manage.eu/weboptin.zc" method="post" target="_self">
+<input type="hidden" name="submitType" value="optinCustomView">
+<input type="hidden" name="emailReportId" value="">
+<input type="hidden" name="formType" value="QuickForm">
+<input type="hidden" name="zx" value="14af64582f">
+<input type="hidden" name="zcvers" value="2.0">
+<input type="hidden" name="oldListIds" value="">
+<input type="hidden" name="mode" value="OptinCreateView">
+<input type="hidden" name="zcld" value="14462dd0f481811a">
+<input type="hidden" name="zctd" value="14462dd0f4817921">
+<input type="hidden" name="zc_trackCode" value="ZCFORMVIEW">
+<input type="hidden" name="zc_formIx" value="3zc2b4c4fb960feaf64e56967474965cc9225668d488648ef7023baa195663b5d6">
+<input type="hidden" name="scriptless" value="yes">
 <label><svg width="21" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width=".85" aria-hidden="true"><rect x="1" y="2" width="22" height="16" rx="3"/><path d="M2 4l10 8L22 4"/></svg>
-<input type="email" aria-label="E-mail-címed" placeholder="E-mail-címed" autocomplete="email" maxlength="254" required></label>
-<button class="send">MARADJUNK KAPCSOLATBAN</button>
+<input name="CONTACT_EMAIL" type="email" aria-label="E-mail-címed" placeholder="E-mail-címed" autocomplete="email" maxlength="254" required></label>
+<label class="consent"><input type="checkbox" required><span>Kérem a MERA hírlevelét az újdonságokról és ajánlatokról. Bármikor leiratkozhatok. <a href="/tudnivalok.html#adatvedelem" target="_blank" rel="noopener">Adatvédelem</a></span></label>
+<button type="submit" class="send">MARADJUNK KAPCSOLATBAN</button>
 <output role="status"></output>
 </form>
 <button class="skip">Most inkább nem.</button>
@@ -68,39 +84,24 @@ svg{left:1.2em;width:1.35em}
   const $ = s => root.querySelector(s);
   document.body.append(host);
   const dialog=$('dialog'), form=$('form'), status=$('output');
-  const key='mera.newsletter.until';
-  function show(){
-    if(dialog.open || document.querySelector('dialog[open]'))return;
-    if(!preview)try{if(Number(localStorage.getItem(key))>Date.now())return}catch{}
-    dialog.showModal();
+  if(thanks){
+    form.remove();
+    $('#heading').textContent='KÖSZÖNJÜK!';
+    $('#intro').innerHTML='Nézd meg a postafiókodat!<span>A feliratkozáshoz kattints a levélben kapott<br>megerősítő linkre.</span>';
+    $('.skip').textContent='Vissza a főoldalra';
   }
   dialog.onclick=e=>{if(e.target===dialog || e.target.closest('.close,.skip'))dialog.close()};
   dialog.onclose=()=>{
-    form.reset();status.textContent='';
-    if(!preview)try{localStorage.setItem(key,String(Date.now()+7*86400000))}catch{}
+    form.reset();
+    history.replaceState(history.state,'',location.pathname+location.search);
+    host.remove();
   };
-  form.onsubmit=async e=>{
-    e.preventDefault();
-    if(preview || !endpoint){status.textContent='Előnézet – az e-mail-címet nem küldtük el.';return}
-    const send=$('.send');
-    send.disabled=true;
-    try{
-      const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('input').value.trim()})});
-      if(!res.ok || (await res.json()).ok!==true)throw Error();
-      form.reset();status.textContent='Köszönjük! Nézd meg a beérkező leveleidet.';
-    }catch{status.textContent='Most nem sikerült. Kérjük, próbáld újra később.'}
-    finally{send.disabled=false}
+  form.onsubmit=()=>{
+    $('.send').disabled=true;
+    status.textContent='Átirányítás…';
   };
-  if(preview){show();return}
-  setTimeout(()=>{
-    if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-      document.addEventListener('mouseout',e=>{if(!e.relatedTarget && e.clientY<=0)show()});
-    }else{
-      let max=0;
-      addEventListener('scroll',()=>{
-        max=Math.max(max,scrollY);
-        if(max>innerHeight && max-scrollY>innerHeight*.6)show();
-      },{passive:true});
-    }
-  },15000);
+  window.addEventListener('pageshow',()=>{
+    if(!thanks){$('.send').disabled=false;status.textContent=''}
+  });
+  dialog.showModal();
 })();
