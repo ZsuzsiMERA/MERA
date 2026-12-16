@@ -99,7 +99,7 @@ html:lang(hu) #rolunk {
 <link rel="stylesheet" href="assets/trust-motion.css"><script src="assets/trust-motion.js" defer></script>
 <link rel="stylesheet" href="assets/mera-wall.css?v=2"><style>
 .home-header .inner-circle-link {
-  position:relative; flex:none; width:224px; height:68.5px;
+  border:0; padding:0; cursor:pointer; position:relative; flex:none; width:224px; height:68.5px;
   border-radius:17% / 50%; overflow:hidden;
   box-shadow:0 3px 7px #88531a38;
   background:url("assets/inner-circle.webp") center/100% 100% no-repeat;
@@ -113,6 +113,15 @@ html:lang(hu) #rolunk {
 }
 .inner-circle-link:focus-visible {outline:2px solid #88480e;outline-offset:4px}
 @media(max-width:1250px){.home-header:has(.inner-circle-link){flex-wrap:wrap;justify-content:center}}
+</style><style>
+#circle-menu{box-sizing:border-box;margin:auto;width:min(92vw,460px);max-height:88dvh;padding:38px 28px 28px;background:#fff9f1;color:#513827;border:1px solid #cba670;border-radius:24px;box-shadow:0 20px 70px #39231140;text-align:center;font:15px/1.5 Arial,sans-serif}
+#circle-menu::backdrop{background:#33241466;backdrop-filter:blur(4px)}
+#circle-menu h2{margin:0;font:500 36px 'Cormorant Garamond',Georgia,serif}
+#circle-menu p{margin:10px 0 20px}
+#circle-menu summary{cursor:pointer;padding:12px 0;font:22px Georgia,serif;color:#83521d}
+#circle-menu details{border-top:1px solid #dec8ab;text-align:left}
+#circle-menu a{display:inline-block;color:#704718;text-decoration:underline;margin-bottom:14px}
+#circle-menu button{position:absolute;right:8px;top:8px;background:none;border:none;color:inherit;font-size:24px;width:40px;height:40px;cursor:pointer}
 </style></head>
 <body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><filter id="mera-gold-line" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.78 0 0 0 0 0.54 0 0 0 0 0.15 0 0 -1.6 1.44 0"/></filter></defs></svg>
 <a class="skip" href="#main" data-i18n="skipLink">Ugrás a tartalomhoz</a>
@@ -131,14 +140,35 @@ html:lang(hu) #rolunk {
 <script>
 (()=>{
 const n=document.getElementById('meraMenu'),t=n.querySelector('.mt'),l=n.querySelector('.ml')
-const groups=[['Babaszoba|Nursery|Babyzimmer','#darabok'],['Emlékek|Keepsakes|Erinnerungen','#termekek'],['Ajándékok|Gifts|Geschenke','https://merahome.hu/bolt.html'],['MERA Inner Circle','https://merahome.hu/bolt.html'],['Rólunk|About|Über uns','#rolunk']]
+const groups=[['Babaszoba|Nursery|Babyzimmer','#darabok'],['Emlékek|Keepsakes|Erinnerungen','#termekek'],['Ajándékok|Gifts|Geschenke','https://merahome.hu/bolt.html'],['MERA Select','mera-select.html'],['Rólunk|About|Über uns','#rolunk']]
 function hide(){t.setAttribute('aria-expanded','false')}
 function render(){const i=['hu','en','de'].indexOf(document.documentElement.lang),tr=x=>x.split('|')[i]||x.split('|')[0];t.textContent='☰　'+tr('Menü|Menu|Menü');l.replaceChildren()
 for(const [title,url] of groups){const a=document.createElement('a');a.textContent=tr(title);a.href=url;a.onclick=hide;l.append(a)}}
 t.onclick=()=>t.setAttribute('aria-expanded',String(t.getAttribute('aria-expanded')!=='true'))
 document.addEventListener('click',e=>{if(!n.contains(e.target))hide()});n.addEventListener('keydown',e=>{if(e.key==='Escape'){hide();t.focus()}});render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
 })()
-</script></nav><a class="shop-basket-link" href="bolt.html#shopBasket" data-basket-link><span data-i18n="basketLabel">Kosár</span><span class="shop-basket-count" data-basket-count>0</span></a><a class="inner-circle-link" href="bolt.html" aria-label="Inner Circle"><span>INNER CIRCLE</span></a><label class="language-control"><span class="control-icon" aria-hidden="true">🌐</span><span data-i18n="languageLabel">Nyelv</span><select id="language" name="language"><option value="hu">Magyar</option><option value="en">English</option><option value="de">Deutsch</option></select></label></header>
+</script></nav><a class="shop-basket-link" href="bolt.html#shopBasket" data-basket-link><span data-i18n="basketLabel">Kosár</span><span class="shop-basket-count" data-basket-count>0</span></a><button type="button" class="inner-circle-link" aria-label="Inner Circle" aria-haspopup="dialog" aria-controls="circle-menu"><span>INNER CIRCLE</span></button><label class="language-control"><span class="control-icon" aria-hidden="true">🌐</span><span data-i18n="languageLabel">Nyelv</span><select id="language" name="language"><option value="hu">Magyar</option><option value="en">English</option><option value="de">Deutsch</option></select></label></header>
+<dialog id="circle-menu" aria-labelledby="circle-title">
+<form method="dialog"><button aria-label="Bezárás">×</button></form>
+<h2 id="circle-title">Inner Circle</h2>
+<p>A gondoskodás belső köre</p>
+<strong>Havi előfizetések</strong>
+<p>Csomagjaink hamarosan elérhetők. Válassz egy csomagot, és érdeklődj e-mailben az indulásról.</p>
+<details name="circle-plan"><summary>Essence</summary><p>A mindennapi babaápolás alapjai.</p><a href="mailto:hello@merahome.hu?subject=Inner%20Circle%20%E2%80%93%20Essence%20%C3%A9rdekl%C5%91d%C3%A9s">Érdeklődöm a csomagról →</a></details>
+<details name="circle-plan"><summary>Signature</summary><p>Bővebb babaápolási válogatás, meglepetéssel az édesanyának.</p><a href="mailto:hello@merahome.hu?subject=Inner%20Circle%20%E2%80%93%20Signature%20%C3%A9rdekl%C5%91d%C3%A9s">Érdeklődöm a csomagról →</a></details>
+<details name="circle-plan"><summary>Privé</summary><p>Prémium válogatás babáknak és édesanyáknak.</p><a href="mailto:hello@merahome.hu?subject=Inner%20Circle%20%E2%80%93%20Priv%C3%A9%20%C3%A9rdekl%C5%91d%C3%A9s">Érdeklődöm a csomagról →</a></details>
+</dialog>
+<script>
+{
+ const menu = document.getElementById('circle-menu');
+ document.querySelector('.inner-circle-link').addEventListener('click', () => menu.showModal());
+ menu.addEventListener('click', event => {
+   if (event.target !== menu) return;
+   const box = menu.getBoundingClientRect();
+   if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) menu.close();
+ });
+}
+</script>
 <main id="main">
 <div class="hero-scroll"><section class="hero"><video class="hero-video" muted playsinline preload="none" poster="assets/video/hero-poster.jpg" data-src="assets/video/clip.mp4" aria-hidden="true" tabindex="-1"></video><div class="hero-copy"><h1 data-i18n="heroTitle">Örök emlék a babának</h1><p data-i18n="heroCopy">Személyes babaváró és emléktárgyak. Kézzel készült fa kiegészítők, amik otthonossá teszik a babaszobát. Gondos odafigyeléssel készült ajándékok a legkisebbeknek.</p><a class="button" href="#termekek" data-i18n="explore">Nézz körül</a></div></section></div>
 <section class="intro" id="darabok"><h2 data-i18n="artTitle">Művészi darabok</h2><p data-i18n="artCopy">Kézműves fa tárgyak, amik harmóniát visznek a gyerekszobába</p><div class="categories"><div><h3 data-i18n="category1Title">Kategóriák</h3><p data-i18n="category1Copy">Névre szóló fa emlékeink</p></div><div><h3 data-i18n="category2Title">Puha díszek</h3><p data-i18n="category2Copy">Kézzel festett faliképek</p></div><div><h3 data-i18n="category3Title">Üdvözlő csomagok</h3><p data-i18n="category3Copy">Szívvel készült meglepetés</p></div><div><h3 data-i18n="category4Title">Harmonikus közeg</h3><p data-i18n="category4Copy">Egyedi babaholmik neked</p></div></div></section>
