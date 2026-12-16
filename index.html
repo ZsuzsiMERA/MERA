@@ -102,12 +102,22 @@ html:lang(hu) #rolunk {
   border:0; padding:0; cursor:pointer; position:relative; flex:none; width:190px; height:58px;
   border-radius:17% / 50%; overflow:hidden;
   box-shadow:0 3px 7px #63350738;
-  background:url("assets/inner-circle-gold.svg") center/100% 100% no-repeat;
+  background:#fae9d8;
+}
+.home-header .inner-circle-link::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 4px 2.4px at 14.2% 80%, #fff 8%, #fff9db99 42%, transparent),
+    radial-gradient(ellipse 6px 1.8px at 36% 98.6%, #fff 12%, #fff8cc91 48%, transparent),
+    radial-gradient(ellipse 3px 2px at 28% 22%, #fff 5%, #fff6cf88 43%, transparent),
+    radial-gradient(ellipse 4px 2px at 95% 16%, #fff 5%, transparent),
+    url("assets/inner-circle.webp") center/100% 100% no-repeat;
+  filter:saturate(.81) contrast(1.055) brightness(.985);
 }
 .inner-circle-link span {
   position:absolute; left:37.5%; top:26%; width:49%; height:47%;
-
-
+  background:linear-gradient(115deg,#fae8d5,#fbeee0 47%,#f6e5d4);
+  box-shadow:0 0 6px 3px #f9e9d8;
   display:flex; align-items:center; justify-content:center; white-space:nowrap;
   font:500 13.6px 'Cormorant Garamond',serif; letter-spacing:.1px; color:#603612;
 }
