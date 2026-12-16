@@ -102,15 +102,12 @@ body{background:linear-gradient(145deg,#f6e8d9,#fffaf3 43%,#f9f0e5);color:#513b2
 #rolunk h2{font-size:clamp(31px,3vw,42px);font-style:italic;text-align:left;margin:0 0 18px}
 #rolunk p{font:inherit;margin:0 0 1em;color:inherit}
 #rolunk p:last-child{margin:0}
-.about-introduction{display:grid;grid-template-columns:40% 1fr;gap:clamp(32px,5vw,80px);align-items:center}
-.about-portrait{display:block;width:100%;height:auto;border-radius:49% 49% 8px 8px;outline:1px solid #c59c64;outline-offset:6px}
+
+.about-portrait{display:block;width:100%;height:auto;border-radius:8px;outline:1px solid #c59c64;outline-offset:6px}
 .gold-heart{display:inline-block;width:15px;height:auto;vertical-align:-.04em;filter:drop-shadow(0 1px 1px #75401430)}
 h2 .gold-heart{width:clamp(16px,1.4vw,20px);vertical-align:.06em}
 #rolunk h1,#rolunk h2,#rolunk p{text-wrap:balance}
 #rolunk p{margin-bottom:.82em;line-height:1.55}
-#rolunk .about-story{max-width:71ch;margin:clamp(34px,4vw,56px) auto 0;border-top:1px solid #dac1a0;padding-top:clamp(26px,3vw,40px)}
-#rolunk .about-story p:first-child{margin:0 auto 24px;text-align:center;font:italic 500 clamp(27px,2.4vw,34px)/1.2 "Cormorant Garamond",Georgia,serif}
-#rolunk .about-story p:last-child{margin:26px 0 0;line-height:1.35}
 #rolunk .about-story p:last-child em{font-size:.87em;color:#795538}
 @media(max-width:850px){.about-introduction{grid-template-columns:1fr;gap:30px}.about-portrait{width:min(70%,290px);margin:auto}#rolunk{font-size:18px;padding-bottom:48px}#rolunk h2{text-align:center;margin-bottom:16px}#rolunk h1{font-size:clamp(32px,8.5vw,44px)}#rolunk .about-story p:first-child{margin-bottom:20px}}
 </style></head>
@@ -126,6 +123,20 @@ h2 .gold-heart{width:clamp(16px,1.4vw,20px);vertical-align:.06em}
 #meraMenu a:hover,#meraMenu button:hover{background:#a6875314}
 #meraMenu [hidden],#meraMenu .mt{display:none}
 @media(max-width:850px){#meraMenu .mt{display:block;min-height:44px}#meraMenu .ml{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#fffcf7;width:min(88vw,350px);padding:10px;box-shadow:0 12px 25px #51391c22;display:block;max-height:65vh;overflow:auto}#meraMenu .mt[aria-expanded=false]+.ml{display:none}#meraMenu a{padding:12px}}
+
+#rolunk{width:min(88%,1090px);padding:36px 0 52px;font-size:19px}
+@media(min-width:851px){#rolunk{box-sizing:border-box;width:min(94%,1170px);padding-inline:40px}} #rolunk .about-introduction p:last-child{margin-bottom:.65em} #rolunk h1{font-size:clamp(36px,4vw,55px);margin-bottom:36px}
+#rolunk h2{font-size:clamp(29px,3vw,37px);margin-bottom:14px}
+#rolunk .about-introduction{display:contents}
+#rolunk .about-story{padding:0;margin:0;max-width:none;border:0}
+#rolunk p,#rolunk .about-story p:first-child{font:inherit;line-height:1.43;text-align:left;margin:0 0 .65em;text-wrap:pretty}
+#rolunk .about-story p:last-child{margin:18px 0 0;line-height:1.3}
+@media(min-width:851px){
+.founder-copy{display:grid;grid-template-columns:35% minmax(0,1fr);column-gap:5%;align-items:start}
+.about-portrait{grid-column:1;grid-row:1/3;position:sticky;top:35px;margin-top:8px}
+.about-introduction>div,.about-story{grid-column:2}
+}
+@media(max-width:850px){#rolunk{font-size:18px}.about-portrait{margin:0 auto 30px}}
 </style>
 <button type="button" class="mt" aria-expanded="false" aria-controls="meraLinks">☰　Menü</button><div class="ml" id="meraLinks"></div>
 <script>
@@ -212,8 +223,7 @@ document.addEventListener('click',e=>{if(!n.contains(e.target))hide()});n.addEve
 <p><span class="story-hu">Köszönöm, hogy megálltál itt egy pillanatra. Talán épp a kisbabádat várod, vagy már a karodban tartod. Talán valakit szeretnél meglepni, aki most éli át ezeket a pillanatokat.</span><span class="story-en">Thank you for taking a moment to stop by. Perhaps you’re expecting a baby, or already holding your little one in your arms. Perhaps you’re looking for a gift for someone going through these moments right now.</span><span class="story-de">Danke, dass du dir einen Moment Zeit nimmst. Vielleicht erwartest du gerade dein Baby oder hältst es schon im Arm. Vielleicht möchtest du jemanden überraschen, der genau diese Momente erlebt.</span></p>
 <p><span class="story-hu"><strong>Egy gyermek érkezésével annyi minden új értelmet nyer.</strong></span><span class="story-en"><strong>When a child arrives, so many things take on new meaning.</strong></span><span class="story-de"><strong>Wenn ein Kind zur Welt kommt, bekommt so vieles eine neue Bedeutung.</strong></span></p>
 <p><span class="story-hu">A MERA latinul azt jelenti: <em>tiszta, hamisítatlan, valódi</em>. Hindi nyelven pedig egy számomra különösen kedves jelentést hordoz: <strong><em>enyém</em></strong>.</span><span class="story-en">In Latin, MERA means <em>pure, unadulterated, genuine</em>. In Hindi it has a meaning especially dear to me: <strong><em>mine</em></strong>.</span><span class="story-de">Auf Latein bedeutet MERA <em>rein, unverfälscht, echt</em>. Auf Hindi hat es eine Bedeutung, die mir besonders am Herzen liegt: <strong><em>mein</em></strong>.</span></p>
-</div></div><div class="about-story"><p><span class="story-hu">Ez a történet a saját kislányom szobájában kezdődött.</span><span class="story-en">This story began in my little girl’s room.</span><span class="story-de">Diese Geschichte begann im Zimmer meiner kleinen Tochter.</span></p>
-<p><span class="story-hu">Pontosan tudtam, milyen díszt szeretnék, de hosszas keresgélés után sem találtam az igazit. Végül úgy döntöttem, elkészítem én.</span><span class="story-en">I knew exactly what kind of decoration I wanted, but after a long search I still couldn’t find it. So I decided to make it myself.</span><span class="story-de">Ich wusste genau, welche Dekoration ich mir wünschte. Doch selbst nach langer Suche fand ich nichts Passendes. Also beschloss ich, sie selbst zu machen.</span></p>
+</div></div><div class="about-story"><p><span class="story-hu">Ez a történet a saját kislányom szobájában kezdődött.</span><span class="story-en">This story began in my little girl’s room.</span><span class="story-de">Diese Geschichte begann im Zimmer meiner kleinen Tochter.</span> <span class="story-hu">Pontosan tudtam, milyen díszt szeretnék, de hosszas keresgélés után sem találtam az igazit. Végül úgy döntöttem, elkészítem én.</span><span class="story-en">I knew exactly what kind of decoration I wanted, but after a long search I still couldn’t find it. So I decided to make it myself.</span><span class="story-de">Ich wusste genau, welche Dekoration ich mir wünschte. Doch selbst nach langer Suche fand ich nichts Passendes. Also beschloss ich, sie selbst zu machen.</span></p>
 <p><span class="story-hu">Így kezdődtek az altatás utáni, sokszor hajnalig tartó csiszolgatások, festegetések és kísérletezések. Többféle színnel és technikával próbálkoztam, mire végre olyan lett, amilyennek megálmodtam. Emlékszem, mennyire boldog és büszke voltam, amikor elkészült.</span><span class="story-en">Once my daughter was asleep, I would sand, paint and experiment, often until dawn. I tried different colours and techniques until the piece finally looked just as I’d imagined. I still remember how happy and proud I felt when I finished it.</span><span class="story-de">Sobald meine Tochter eingeschlafen war, schliff, malte und experimentierte ich, oft bis zum Morgengrauen. Ich probierte verschiedene Farben und Techniken aus, bis alles so aussah, wie ich es mir vorgestellt hatte. Ich weiß noch, wie glücklich und stolz ich war, als das Stück fertig war.</span></p>
 <p><span class="story-hu">Akkor még nem sejtettem, hogy ebből az apró történetből egyszer megszületik a MERA.</span><span class="story-en">Back then, I had no idea that this little project would one day become MERA.</span><span class="story-de">Damals ahnte ich noch nicht, dass aus dieser kleinen Geschichte eines Tages MERA entstehen würde.</span></p>
 <p><span class="story-hu">Hiszem, hogy az igazán szép dolgoknak nem kell hivalkodónak lenniük. A szépség sokszor éppen az egyszerűségben, a természetes anyagokban és a személyes részletekben rejlik.</span><span class="story-en">I believe that beautiful things don’t need to draw attention to themselves. Often, beauty lies in simplicity, natural materials and personal details.</span><span class="story-de">Ich glaube, dass schöne Dinge nicht auffallen müssen. Oft liegt die Schönheit gerade in der Schlichtheit, in natürlichen Materialien und persönlichen Details.</span></p>
