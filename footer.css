@@ -18,3 +18,13 @@
 .info-card{padding:0 0 35px;margin-bottom:35px;border-bottom:1px solid #e3d7c8;scroll-margin-top:30px}.info-card h2{font-size:29px;letter-spacing:0}.info-card p{max-width:70ch;line-height:1.8}.info-card details{border-top:1px solid #e3d7c8;padding:16px 0}.info-card summary{cursor:pointer;font-weight:500;padding:5px 0}.info-card details p{margin:14px 0 0}
 @media(max-width:1000px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px 50px}}
 @media(max-width:600px){.mera-footer{padding:42px 25px 25px}.footer-grid{gap:28px 20px}.footer-brand{grid-column:1/-1}.footer-column h2{font-size:20px;margin-bottom:12px}.footer-bottom{flex-direction:column;align-items:flex-start;margin-top:28px}.info-layout{display:block}.info-nav{position:static;display:grid;grid-template-columns:1fr 1fr;margin-bottom:36px;gap:8px 16px}.info-page{padding:32px 24px 50px}}
+
+@media screen and (forced-colors: none) {
+  .mera-footer .footer-brand a.brand {
+    width: 144px;
+    height: 40px;
+    color: transparent;
+    background: url("assets/mera-footer.svg") center / contain no-repeat;
+    filter: drop-shadow(.3px 1px .75px #80502444);
+  }
+}
