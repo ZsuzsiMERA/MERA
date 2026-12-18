@@ -1,7 +1,11 @@
 (() => {
+  const trial=document.currentScript?.dataset.trial==='yes';
+  const automatic=document.currentScript?.dataset.auto==='yes';
   const thanks=location.hash==='#hirlevel-koszonjuk';
-  if(!thanks && location.hash!=='#feliratkozas')return;
+  if(!automatic && !thanks && location.hash!=='#feliratkozas')return;
+  if(document.querySelector('#mera-newsletter,#mera-thanks'))return;
   const host = document.createElement('div');
+  host.id='mera-newsletter';
   const root = host.attachShadow({mode:'open'});
   if(thanks){
     if(document.getElementById('mera-thanks'))return;
@@ -49,6 +53,7 @@ button:focus-visible{outline:2px solid #774c22;outline-offset:3px}
 <p id="intro">Már úton van a leveled. Kattints a benne lévő gombra, hogy megerősítsd a feliratkozásod.</p>
 <button type="button" class="back">VISSZA A FŐOLDALRA</button>
 </section></article></div></dialog>`;
+    if(trial)root.querySelector('#intro').textContent='Sikeres próba. Nem küldtünk levelet, és nem mentettük el az adataidat.';
     document.body.append(host);
     const dialog=root.querySelector('dialog');
     const changed=()=>{if(location.hash!=='#hirlevel-koszonjuk')dialog.close()};
@@ -143,18 +148,35 @@ p{margin-bottom:1em}
   const $ = s => root.querySelector(s);
   document.body.append(host);
   const dialog=$('dialog'), form=$('form'), status=$('output');
+  if(trial){
+    form.removeAttribute('action');
+    form.autocomplete='off';
+    form.querySelectorAll('input[type=hidden]').forEach(n=>n.remove());
+    const email=form.querySelector('input[type=email]');
+    email.autocomplete='off';
+    email.value='anna@example.com';
+    email.removeAttribute('name');
+    status.textContent='Próba · Nem küldünk levelet, és nem mentünk adatot.';
+  }
   dialog.onclick=e=>{if(e.target===dialog || e.target.closest('.close,.skip'))dialog.close()};
   dialog.onclose=()=>{
     form.reset();
-    history.replaceState(history.state,'',location.pathname+location.search);
+    if(location.hash==='#feliratkozas')history.replaceState(history.state,'',location.pathname+location.search);
     host.remove();
   };
-  form.onsubmit=()=>{
+  form.onsubmit=e=>{
+    if(trial){
+      e.preventDefault();
+      dialog.close();
+      host.remove();
+      location.hash='hirlevel-koszonjuk';
+      return;
+    }
     $('.send').disabled=true;
     status.textContent='Átirányítás…';
   };
   window.addEventListener('pageshow',()=>{
-    if(!thanks){$('.send').disabled=false;status.textContent=''}
+    if(!trial&&!thanks){$('.send').disabled=false;status.textContent=''}
   });
   dialog.showModal();
 })();
