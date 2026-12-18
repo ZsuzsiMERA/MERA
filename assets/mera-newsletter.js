@@ -3,6 +3,65 @@
   if(!thanks && location.hash!=='#feliratkozas')return;
   const host = document.createElement('div');
   const root = host.attachShadow({mode:'open'});
+  if(thanks){
+    if(document.getElementById('mera-thanks'))return;
+    host.id='mera-thanks';
+    root.innerHTML=`
+<style>
+*{box-sizing:border-box}
+dialog{border:none;background:none;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;color:#482f21;text-align:center;font:20px/1.45 Georgia,'Times New Roman',serif;overscroll-behavior:contain}
+dialog::backdrop{background:radial-gradient(ellipse at 92% 38%,#b69f88b5,transparent 58%),linear-gradient(115deg,#49392eef,#715846e6);backdrop-filter:blur(27px)}
+.wrap{min-height:100%;display:grid;place-items:center;padding:22px 14px}
+article{width:min(100%,520px);border-radius:20px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 40%,#fffdfa,#fffaf5 74%,#f8eee3);box-shadow:0 24px 70px #23100652,0 0 0 1px #e6ca9e}
+img{display:block;width:100%;aspect-ratio:3.25}
+button{color:inherit;cursor:pointer;background:none;border:none;font:inherit}
+.close{position:absolute;right:6px;top:7px;width:44px;height:44px;display:grid;place-items:center}
+.close:before,.close:after{content:'';position:absolute;width:18px;height:1.6px;background:#573821;transform:rotate(45deg)}
+.close:after{transform:rotate(-45deg)}
+section{padding:17px 18px 34px}
+svg{display:block;margin:auto;width:90px;filter:drop-shadow(0 5px 5px #985c2445)}
+h2{font:400 clamp(36px,6.6vw,46px)/1.12 Georgia,serif;margin:13px auto 14px;letter-spacing:-.03em}
+p{margin:0 auto 25px;font-size:clamp(18px,3.8vw,21px);line-height:1.4;max-width:325px;text-wrap:balance}
+.back{color:#69401e;font:15px Georgia,serif;letter-spacing:1.5px;background:linear-gradient(115deg,#edcfb0,#ffefda 27%,#fae4cd 65%,#fff5e3 86%,#edd0ab) padding-box,linear-gradient(125deg,#95541b,#ffd98d 16%,#fff5cd 22%,#b4762a 41%,#ffe4a0 68%,#94511c 95%) border-box;border:1.4px solid transparent;box-shadow:inset 0 2px 3px #fffefa,inset 0 -3px 6px #b2753940,0 5px 9px #99612b33,0 1px 2px #b58148a8;border-radius:40px;padding:15px 26px}
+.back:hover{filter:brightness(1.04)}
+button:focus-visible{outline:2px solid #774c22;outline-offset:3px}
+@media(max-width:450px),(max-height:590px){section{padding:14px 15px 26px}.back{font-size:12px;padding:15px 21px}svg{width:74px}.close{right:1px;top:1px}h2{margin:10px auto}p{margin-bottom:20px}}
+</style>
+<dialog aria-labelledby="heading" aria-describedby="intro"><div class="wrap"><article tabindex="-1" autofocus style="outline:none">
+<img src="/assets/hirlevel/mera-header.png" alt="MERA – A legszebb kezdetekhez.">
+<button type="button" class="close" aria-label="Bezárás"></button>
+<section>
+<svg viewBox="0 0 100 90" aria-hidden="true"><defs>
+<linearGradient id="rim" x2="1" y2=".24"><stop stop-color="#ab6a22"/><stop offset=".18" stop-color="#f8d994"/><stop offset=".46" stop-color="#b47329"/><stop offset=".72" stop-color="#f9daa0"/><stop offset="1" stop-color="#af732c"/></linearGradient>
+<linearGradient id="inside" x1="0" x2=".95" y2=".3"><stop stop-color="#ab6625"/><stop offset=".21" stop-color="#e7b573"/><stop offset=".55" stop-color="#fce8be"/><stop offset=".84" stop-color="#daaa6c"/><stop offset="1" stop-color="#9d5a19"/></linearGradient>
+<linearGradient id="silk" x1="0" y1=".15" x2=".87" y2=".8"><stop stop-color="#ebcba3"/><stop offset=".16" stop-color="#fff5e3"/><stop offset=".39" stop-color="#fffef9"/><stop offset=".76" stop-color="#f7e6cc"/><stop offset=".94" stop-color="#fffdf5"/><stop offset="1" stop-color="#ebca9d"/></linearGradient>
+<filter id="fold" x="-35%" y="-35%" width="170%" height="170%"><feDropShadow dx=".3" dy="1.8" stdDeviation="1.3" flood-color="#79400e" flood-opacity=".39"/></filter>
+</defs>
+<g stroke="url(#rim)" stroke-width=".92" stroke-linejoin="round">
+<path fill="url(#inside)" d="M3 37Q3 33 8 30L43 7Q50 2 57 7L92 30Q97 33 97 37V84H3Z"/>
+<rect fill="#fff9ee" x="10" y="31" width="80" height="51" rx="1.5"/>
+<path fill="url(#silk)" d="M3 35Q3 38 9 41L50 69 91 41Q97 38 97 35V83Q97 87 93 87H7Q3 87 3 83Z"/>
+<path fill="url(#silk)" filter="url(#fold)" d="M4 86L40 61Q50 56 60 61L96 86Q95 87 93 87H7Q5 87 4 86Z"/>
+<path fill="#fffaf1" filter="url(#fold)" d="M10 41V32Q10 31 12 31H88Q90 31 90 32V41L53 67Q50 69 47 67Z"/>
+<path fill="#fff5dd" stroke-width=".63" d="M50 43Q50.3 51 57 51.5Q50.3 52 50 60Q49.7 52 43 51.5Q49.7 51 50 43Z"/>
+</g></svg>
+<h2 id="heading">Köszönjük!</h2>
+<p id="intro">Már úton van a leveled. Kattints a benne lévő gombra, hogy megerősítsd a feliratkozásod.</p>
+<button type="button" class="back">VISSZA A FŐOLDALRA</button>
+</section></article></div></dialog>`;
+    document.body.append(host);
+    const dialog=root.querySelector('dialog');
+    const changed=()=>{if(location.hash!=='#hirlevel-koszonjuk')dialog.close()};
+    window.addEventListener('hashchange',changed);
+    dialog.onclick=e=>{if(e.target.closest('button')||e.target.matches('.wrap'))dialog.close()};
+    dialog.onclose=()=>{
+      window.removeEventListener('hashchange',changed);
+      if(location.hash==='#hirlevel-koszonjuk')history.replaceState(history.state,'',location.pathname+location.search);
+      host.remove();
+    };
+    dialog.showModal();
+    return;
+  }
   root.innerHTML = `
 <style>
 dialog{--u:min(1vw,1.5dvh);width:100%;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:0;border:0;background:transparent;color:#f6e8d9;text-align:center;font-weight:400;font-family:'Cormorant Garamond','Times New Roman',serif;overscroll-behavior:contain}
@@ -84,12 +143,6 @@ p{margin-bottom:1em}
   const $ = s => root.querySelector(s);
   document.body.append(host);
   const dialog=$('dialog'), form=$('form'), status=$('output');
-  if(thanks){
-    form.remove();
-    $('#heading').textContent='KÖSZÖNJÜK!';
-    $('#intro').innerHTML='Nézd meg a postafiókodat!<span>A feliratkozáshoz kattints a levélben kapott<br>megerősítő linkre.</span>';
-    $('.skip').textContent='Vissza a főoldalra';
-  }
   dialog.onclick=e=>{if(e.target===dialog || e.target.closest('.close,.skip'))dialog.close()};
   dialog.onclose=()=>{
     form.reset();
